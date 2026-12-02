@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    {% include seo.html %}
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fafafa">
+    <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="navigation section-shell" aria-label="Main navigation">
+        <a class="wordmark" href="#top">{{ site.author.name }}<span class="wordmark-dot">.</span></a>
+        <div class="nav-links">
+          <a href="#about-me">About</a>
+          <a href="#publications">Research</a>
+          <a href="#internships">Experience</a>
+        </div>
+        <a class="nav-contact" href="mailto:{{ site.author.email }}">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="about-me" class="hero section-shell" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <h1 id="hero-title">Bo Jiang<span>.</span></h1>
+            <div class="hero-biography">{{ page.biography | markdownify }}</div>
+            <div class="hero-actions">
+              <a class="text-link" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">{% include google-scholar-icon.html %} Google Scholar</a>
+              <a class="text-link" href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">{% include linkedin-icon.html %}LinkedIn</a>
+              <a class="text-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">{% include github-icon.html %}GitHub</a>
+              <a class="text-link" href="{{ site.author.x }}" target="_blank" rel="noopener noreferrer" aria-label="X profile">{% include x-icon.html %}</a>
+            </div>
+          </div>
+          <figure class="hero-portrait">
+            <img src="{{ site.author.avatar | relative_url }}" alt="Bo Jiang in front of the Golden Gate Bridge" width="600" height="800" fetchpriority="high">
+            <figcaption>Six wonderful months in the Bay Area, 2026.</figcaption>
+          </figure>
+        </div>
+      </section>
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <div class="section-shell">
+        <div class="footer-top">
+          <h2>Contact</h2>
+          <a class="footer-email footer-link" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        </div>
+        <div class="footer-bottom">
+          <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+          <div>
+            <a class="footer-link" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">{% include google-scholar-icon.html %} Google Scholar</a>
+            <a class="footer-link" href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer">{% include linkedin-icon.html %}LinkedIn</a>
+            <a class="footer-link" href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">{% include github-icon.html %}GitHub</a>
+            <a class="footer-link" href="{{ site.author.x }}" target="_blank" rel="noopener noreferrer" aria-label="X profile">{% include x-icon.html %}</a>
+            <a class="footer-link footer-link--top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+  </body>
+</html>
